@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Munkunyu Secondary School | Contact Us</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: #f4f7f9; color: #222; line-height: 1.6; }
+    header { background: #0b3d91; color: #fff; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { font-size: 1.4rem; }
+    nav a { color: #fff; text-decoration: none; margin-left: 1.5rem; font-weight: 500; }
+    nav a:hover, nav a.active { color: #ffd700; }
+    .container { max-width: 1000px; margin: 3rem auto; padding: 0 5%; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+    .box { background: #fff; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+    h2 { color: #0b3d91; margin-bottom: 1rem; }
+    .info-item { margin-bottom: 1rem; }
+    label { display: block; font-weight: 600; margin-bottom: 0.3rem; }
+    input, textarea { width: 100%; padding: 0.7rem; margin-bottom: 1rem; border: 1px solid #ccc; border-radius: 5px; }
+    button { background: #0b3d91; color: #fff; border: none; padding: 0.75rem 1.5rem; border-radius: 5px; font-weight: bold; cursor: pointer; width: 100%; }
+    button:hover { background: #082963; }
+    .status-msg { margin-top: 1rem; font-weight: bold; color: green; display: none; }
+    footer { background: #082963; color: #fff; text-align: center; padding: 1.5rem; margin-top: 3rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Munkunyu Secondary School</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="events.html">Events</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div class="box">
+      <h2>Get In Touch</h2>
+      <div class="info-item"><strong>Address:</strong> Munkunyu, Kasese District, Uganda</div>
+      <div class="info-item"><strong>Headteacher Office:</strong> +256 782 135 139</div>
+      <div class="info-item"><strong>School Administration:</strong> +256 772 987 883</div>
+      <div class="info-item"><strong>Email:</strong> info@munkunyuss.ac.ug</div>
+      <div class="info-item"><strong>Office Hours:</strong> Mon – Fri, 8:00 AM – 5:00 PM</div>
+    </div>
+
+    <div class="box">
+      <h2>Send Us a Message</h2>
+      <form id="contactForm">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" required placeholder="Enter your name" />
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" required placeholder="Enter your email" />
+
+        <label for="message">Message</label>
+        <textarea id="message" rows="4" required placeholder="How can we help you?"></textarea>
+
+        <button type="submit">Send Message</button>
+        <p class="status-msg" id="statusMsg">Thank you! Your message has been sent to the administration.</p>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Munkunyu Secondary School. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const status = document.getElementById('statusMsg');
+      status.textContent = `Thank you, ${name}! Your message has been received.`;
+      status.style.display = 'block';
+      this.reset();
+    });
+  </script>
+</body>
+</html>

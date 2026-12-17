@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MUNKUNYU SECONDARY SCHOOL | Home</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: #f4f7f9; color: #222; line-height: 1.6; }
+    header { background: #0b3d91; color: #fff; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+    header h1 { font-size: 1.4rem; letter-spacing: 0.5px; }
+    nav a { color: #fff; text-decoration: none; margin-left: 1.5rem; font-weight: 500; transition: color 0.3s; }
+    nav a:hover, nav a.active { color: #ffd700; }
+    .hero { background: linear-gradient(rgba(11, 61, 145, 0.8), rgba(11, 61, 145, 0.8)), url('https://unsplash.com') center/cover; color: #fff; text-align: center; padding: 6rem 10%; }
+    .hero h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+    .hero p { font-size: 1.15rem; max-width: 700px; margin: 0 auto 2rem; }
+    .btn { background: #ffd700; color: #0b3d91; padding: 0.75rem 1.75rem; text-decoration: none; font-weight: bold; border-radius: 5px; display: inline-block; cursor: pointer; border: none; }
+    .btn:hover { background: #e6c200; }
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; padding: 4rem 8%; }
+    .card { background: #fff; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.06); text-align: center; }
+    .card h3 { color: #0b3d91; margin-bottom: 0.75rem; }
+    .announcement-bar { background: #e8f0fe; color: #0b3d91; text-align: center; padding: 0.8rem; font-weight: 600; }
+    footer { background: #082963; color: #fff; text-align: center; padding: 1.5rem; margin-top: 2rem; }
+  </style>
+</head>
+<body>
+
+  <div class="announcement-bar" id="announcementText">Loading latest school notice...</div>
+
+  <header>
+    <h1>MUNKUNYU SECONDARY SCHOOL</h1>
+    <nav>
+      <a href="index.html" class="active">Home</a>
+      <a href="about.html">About</a>
+      <a href="events.html">Events</a>
+      <a href="contacts.html">Contact</a>
+      <a href="donate.html">Donate</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Excellence, Discipline, and Holistic Education</h2>
+    <p>Empowering students with strong academic foundations, practical skills, and moral integrity for a brighter future.</p>
+    <a href="about.html" class="btn">Explore Our School</a>
+  </section>
+
+  <section class="features">
+    <div class="card">
+      <h3>Academic Excellence</h3>
+      <p>Comprehensive O-Level and A-Level curriculum taught by dedicated and experienced educators.</p>
+    </div>
+    <div class="card">
+      <h3>Modern Science Labs</h3>
+      <p>Well-equipped physics, chemistry, biology, and computer laboratories for hands-on learning.</p>
+    </div>
+    <div class="card">
+      <h3>Sports & Co-Curriculars</h3>
+      <p>Vibrant athletics, football, debate clubs, and music programs that nurture every talent.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Munkunyu Secondary School. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const notices = [
+      "📢 Admissions for Senior One & Senior Five are currently open!",
+      "📅 Reminder: Check our Events page for upcoming term dates and AGM schedules.",
+      "🏆 Congratulations to our science club for winning the regional innovation fair!"
+    ];
+    let index = 0;
+    const bar = document.getElementById('announcementText');
+    bar.textContent = notices[0];
+
+    setInterval(() => {
+      index = (index + 1) % notices.length;
+      bar.textContent = notices[index];
+    }, 4500);
+  </script>
+</body>
+</html>

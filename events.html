@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Munkunyu Secondary School | Events</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: #f4f7f9; color: #222; line-height: 1.6; }
+    header { background: #0b3d91; color: #fff; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { font-size: 1.4rem; }
+    nav a { color: #fff; text-decoration: none; margin-left: 1.5rem; font-weight: 500; }
+    nav a:hover, nav a.active { color: #ffd700; }
+    .container { max-width: 1000px; margin: 3rem auto; padding: 0 5%; }
+    .filter-bar { margin-bottom: 2rem; display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .filter-btn { padding: 0.5rem 1rem; border: 1px solid #0b3d91; background: #fff; color: #0b3d91; border-radius: 20px; cursor: pointer; font-weight: 600; }
+    .filter-btn.active { background: #0b3d91; color: #fff; }
+    .event-card { background: #fff; padding: 1.5rem; border-left: 6px solid #0b3d91; border-radius: 6px; box-shadow: 0 3px 8px rgba(0,0,0,0.05); margin-bottom: 1.25rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .event-date { background: #e8f0fe; color: #0b3d91; padding: 0.6rem 1rem; border-radius: 6px; font-weight: bold; text-align: center; min-width: 120px; }
+    .event-info { flex: 1; }
+    .event-info h3 { color: #0b3d91; margin-bottom: 0.3rem; }
+    .badge { font-size: 0.8rem; background: #ffd700; color: #0b3d91; padding: 0.2rem 0.6rem; border-radius: 4px; font-weight: bold; text-transform: uppercase; }
+    footer { background: #082963; color: #fff; text-align: center; padding: 1.5rem; margin-top: 3rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Munkunyu Secondary School</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="events.html" class="active">Events</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2 style="color:#0b3d91; margin-bottom: 1rem;">Upcoming School Events</h2>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterEvents('all', this)">All Events</button>
+      <button class="filter-btn" onclick="filterEvents('academic', this)">Academic</button>
+      <button class="filter-btn" onclick="filterEvents('sports', this)">Sports</button>
+      <button class="filter-btn" onclick="filterEvents('meeting', this)">Meetings</button>
+    </div>
+
+    <div id="eventsList"></div>
+  </div>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Munkunyu Secondary School. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const events = [
+      { title: "Annual PTA General Meeting", date: "Dec 04, 2026", category: "meeting", desc: "All parents and guardians are invited to discuss school development and student performance." },
+      { title: "Inter-House Athletics Championship", date: "Feb 18, 2027", category: "sports", desc: "Track and field competitions held at the main school sports complex." },
+      { title: "Senior Four & Six Mock Examinations", date: "Mar 10, 2027", category: "academic", desc: "Preparatory internal assessments for all candidate classes." },
+      { title: "Science & Technology Exhibition", date: "Apr 05, 2027", category: "academic", desc: "Students showcase innovative science, robotics, and agricultural projects." }
+    ];
+
+    function renderEvents(filter) {
+      const container = document.getElementById('eventsList');
+      container.innerHTML = '';
+      const filtered = filter === 'all' ? events : events.filter(e => e.category === filter);
+
+      filtered.forEach(ev => {
+        container.innerHTML += `
+          <div class="event-card">
+            <div class="event-date">${ev.date}</div>
+            <div class="event-info">
+              <span class="badge">${ev.category}</span>
+              <h3>${ev.title}</h3>
+              <p>${ev.desc}</p>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function filterEvents(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderEvents(category);
+    }
+
+    renderEvents('all');
+  </script>
+</body>
+</html>
